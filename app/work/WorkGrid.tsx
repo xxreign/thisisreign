@@ -3,12 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
-import { categories, projects, type Category } from "./data";
+import { categories, inCategory, projects, type Category } from "./data";
 import styles from "./work.module.css";
 
 export default function WorkGrid() {
   const [filter, setFilter] = useState<Category | null>(null);
-  const counts = Object.fromEntries(categories.map((c) => [c, projects.filter((p) => p.category === c).length]));
+  const counts = Object.fromEntries(categories.map((c) => [c, projects.filter((p) => inCategory(p, c)).length]));
 
   return (
     <>
@@ -26,7 +26,7 @@ export default function WorkGrid() {
 
       <ol className={styles.grid}>
         {projects.map((project, index) => {
-          const active = !filter || project.category === filter;
+          const active = !filter || inCategory(project, filter);
           const number = String(index + 1).padStart(2, "0");
           const discipline = project.label ?? project.category;
           const label = `${project.title}, ${discipline}, ${project.year}`;
