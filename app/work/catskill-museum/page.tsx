@@ -18,8 +18,8 @@ const meta = [
   { label: "YEAR", value: "2022" },
 ];
 
-const interior2 = img("interior-2.jpg", 1920, 1243, "Interior of the museum with its viewing steps");
-const exterior = img("exterior-1.jpg", 1920, 1243, "Exterior of the museum among the existing buildings");
+const interior2 = img("interior-2.jpg", 1920, 1245, "Night render of the gallery with its oval skylight and viewing steps");
+const exterior = img("exterior-1.jpg", 1557, 1010, "Night aerial render of the café exterior among the existing buildings");
 const structure = img("structure-program.png", 2951, 2305, "Exploded diagram of the structure and program", "Structure and Program");
 const plans = [
   img("first-floor-plan.png", 3000, 2400, "First floor plan with the exhibition hall, café and lobby", "First Floor Plan"),
@@ -54,7 +54,7 @@ export default function CatskillMuseumPage() {
       {/* Hero: the main interior render, full width under the nav. The h1 stays for screen readers and search. */}
       <header className={styles.videoHero}>
         <h1 className={styles.visuallyHidden}>Catskill Museum</h1>
-        <Image src={`${dir}/interior-1.jpg`} width={1920} height={1243} alt="Interior render of the Catskill Museum" sizes="100vw" quality={Q} priority className={styles.whole} />
+        <Image src={`${dir}/interior-1.jpg`} width={1920} height={1245} alt="Night render of the museum’s upper-level atrium" sizes="100vw" quality={Q} priority className={styles.whole} />
       </header>
 
       <div id="overview" className={styles.content}>
