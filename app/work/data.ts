@@ -34,14 +34,14 @@ export const inCategory = (project: Project, category: Category) => project.cate
 export const projects: Project[] = [
   { slug: "dusk-til-dawn", title: "DUSK ‘TIL DAWN", category: "CREATIVE DIRECTION, BRANDING", label: "VISUAL DIRECTION, BRANDING, PACKAGING", year: "2026", image: "/work/dusk-til-dawn/tile-preview.jpg", url: "/work/dusk-til-dawn" },
   { slug: "in-the-dark", title: "IN THE DARK", category: "CREATIVE DIRECTION, BRANDING", alsoIn: ["3D AND SPATIAL DESIGN"], label: "CREATIVE DIRECTION, 3D SPATIAL DESIGN, LIGHTING DESIGN", year: "2024", image: "/work/in-the-dark/p1.jpg", url: "/work/in-the-dark" },
+  { slug: "produce-r", title: "PRODUCE.R", category: "CREATIVE DIRECTION, BRANDING", label: "CREATIVE DIRECTION, BRANDING, CAMPAIGN, PRODUCT DESIGN", year: "2024–NOW", image: "/work/produce-r/preview.jpg", url: "/work/produce-r" },
   { slug: "soft-and-hard", title: "SOFT AND HARD", category: "GRAPHIC DESIGN", label: "TYPEFACE DESIGN", year: "2026", image: "/work/soft-and-hard/posters.jpg", url: "/work/soft-and-hard" },
   { slug: "glitch-technology-festival", title: "GLITCH TECHNOLOGY FESTIVAL", category: "CREATIVE DIRECTION, BRANDING", label: "VISUAL DIRECTION, BRANDING, PRODUCT DESIGN", year: "2026", image: "/work/glitch/p03-preview.jpg", url: "/work/glitch-technology-festival" },
-  { slug: "produce-r", title: "PRODUCE.R", category: "CREATIVE DIRECTION, BRANDING", label: "CREATIVE DIRECTION, BRANDING, CAMPAIGN, PRODUCT DESIGN", year: "2024–NOW", image: "/work/produce-r/preview.jpg", url: "/work/produce-r" },
   { slug: "partial-wholes", title: "PARTIAL WHOLES", category: "3D AND SPATIAL DESIGN", label: "ARCHITECTURE DESIGN", year: "2026", image: "/work/partial-wholes/p01.jpg", objectPosition: "50% 80%", url: "/work/partial-wholes" },
   { slug: "apartment-design", title: "APARTMENT DESIGN", category: "3D AND SPATIAL DESIGN", label: "ARCHITECTURE DESIGN", year: "2023", image: "/work/apartment-design/street-view-1.jpg", url: "/work/apartment-design" },
+  { slug: "catskill-museum", title: "CATSKILL MUSEUM", category: "3D AND SPATIAL DESIGN", label: "ARCHITECTURE DESIGN", year: "2022", image: "/work/catskill-museum/interior-1.jpg", url: "/work/catskill-museum" },
   { slug: "alphabet-collection", title: "ALPHABET COLLECTION", category: "GRAPHIC DESIGN", label: "GRAPHIC DESIGN, EXPERIMENTAL", year: "2026", image: "/work/alphabet-collection/preview.jpg", url: "/work/alphabet-collection" },
   { slug: "but-i-am-so-blue", title: "BUT I AM SO BLUE", category: "MOTION DESIGN", label: "MOTION DESIGN", year: "2025", image: "/work/but-i-am-so-blue/cover.jpg", url: "/work/but-i-am-so-blue" },
   { slug: "pixel-tower", title: "PIXEL TOWER", category: "3D AND SPATIAL DESIGN", label: "ARCHITECTURE DESIGN", year: "2024", image: "/work/pixel-tower/view-render.jpg", objectPosition: "50% 70%", url: "/work/pixel-tower" },
-  { slug: "catskill-museum", title: "CATSKILL MUSEUM", category: "3D AND SPATIAL DESIGN", label: "ARCHITECTURE DESIGN", year: "2022", image: "/work/catskill-museum/interior-1.jpg", url: "/work/catskill-museum" },
   { slug: "psa-suicide-prevention", title: "PSA SUICIDE PREVENTION", category: "MOTION DESIGN", label: "MOTION DESIGN", year: "2025", image: "/work/psa-suicide-prevention/cover.jpg", url: "/work/psa-suicide-prevention" },
 ];

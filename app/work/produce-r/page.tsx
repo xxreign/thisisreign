@@ -111,7 +111,7 @@ export default function ProduceRPage() {
 
         <nav className={styles.pager} aria-label="Project navigation">
           <Link href="/work">← WORK</Link>
-          <Link href="/work/partial-wholes">NEXT PROJECT →</Link>
+          <Link href="/work/soft-and-hard">NEXT PROJECT →</Link>
         </nav>
       </div>
 

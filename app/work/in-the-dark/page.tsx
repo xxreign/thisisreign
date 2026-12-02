@@ -116,7 +116,7 @@ export default function InTheDarkPage() {
 
         <nav className={styles.pager} aria-label="Project navigation">
           <Link href="/work">← WORK</Link>
-          <Link href="/work/soft-and-hard">NEXT PROJECT →</Link>
+          <Link href="/work/produce-r">NEXT PROJECT →</Link>
         </nav>
       </div>
 
