@@ -1,0 +1,151 @@
+.section {
+  /* Height of the fixed main menu (see Navigation.module.css). */
+  --menu: calc(clamp(29px, 4.3vh, 58px) + clamp(14px, 1.53vw, 28px) + 22px);
+  --gutter: clamp(6px, 0.6vw, 12px);
+  --heading: clamp(52px, 4.7vw, 94px);
+  scroll-margin-top: var(--menu);
+  outline: none;
+}
+.heading {
+  margin: 0;
+  padding: 0 5.8% 0 4.4%;
+  font-size: clamp(20px, 1.9vw, 38px);
+  font-weight: 400;
+  line-height: var(--heading);
+}
+
+.rows { display: grid; gap: var(--gutter); }
+/* The lead (widest) tile is 16:9, so the row is as tall as that tile. */
+.row {
+  display: grid;
+  grid-template-columns: var(--columns);
+  gap: var(--gutter);
+  aspect-ratio: calc(16 / 9 / var(--lead));
+}
+/* Full-width images are slightly wider than 16:9 so artwork near their sides stays in view,
+   and never grow taller than the space left under the menu and heading. */
+.row:not([data-split]) { width: 100%; aspect-ratio: 13 / 7; max-height: calc(100svh - var(--menu) - var(--heading)); min-height: 340px; }
+
+.item { min-width: 0; min-height: 0; }
+.tile {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+}
+.tile:focus-visible { outline: 1px solid #fff; outline-offset: -8px; }
+
+.image { object-fit: cover; transition: transform 1200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+/* Whole covers sit a little above the title; the fade below blends their bottom edge into the black. */
+.image[data-fit="whole"] { object-fit: contain; object-position: 50% 70%; }
+
+/* Soft fade behind the text only; the rest of the artwork is untouched. */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.66), rgba(0, 0, 0, 0.3) 45%, transparent);
+  pointer-events: none;
+}
+.tile[data-shade="strong"]::after { inset: 35% 0 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.96), rgba(0, 0, 0, 0.8) 40%, transparent); }
+.tile:has([data-fit="whole"])::after { background: linear-gradient(to top, #000 38%, rgba(0, 0, 0, 0.45) 62%, transparent); }
+
+.text {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: clamp(8px, 0.8vw, 14px);
+  padding: clamp(16px, 1.7vw, 34px);
+}
+.row:not([data-split]) .text { padding: clamp(16px, 2.4vw, 48px) 5.8% clamp(16px, 2.4vw, 48px) 4.4%; }
+.title {
+  margin: 0;
+  font-size: clamp(26px, 3.3vw, 72px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.row:not([data-split]) .title { font-size: clamp(44px, 6.6vw, 148px); line-height: 1; }
+.discipline {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(10px, 0.8vw, 14px);
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+}
+
+.arrow {
+  position: absolute;
+  z-index: 1;
+  top: clamp(16px, 1.7vw, 34px);
+  right: clamp(16px, 1.7vw, 34px);
+  width: clamp(24px, 2.4vw, 48px);
+  opacity: 0;
+  transform: translate(-10px, 10px);
+  /* Inverts what is behind it, like the site's cursor, so it shows on light and dark covers. */
+  mix-blend-mode: difference;
+  transition: opacity 300ms ease, transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tile:focus-visible .arrow { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .image { transform: scale(1.04); }
+  .tile:hover .arrow { opacity: 1; transform: none; }
+}
+
+.all { margin: 0; padding: 12vw 6% 0; text-align: center; }
+.allLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  color: #fff;
+  font-size: clamp(34px, 5vw, 112px);
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.allLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.12em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.allLink:hover::after { transform: scaleX(1); transform-origin: left center; }
+.allLink:focus-visible { outline: 1px solid #fff; outline-offset: 10px; }
+.allArrow { width: 0.62em; height: 0.62em; stroke-width: 2.5; transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.allLink:hover .allArrow { transform: translate(0.06em, -0.06em); }
+
+/* Tablets: taller split rows, so the narrower tiles keep some presence. */
+@media (max-width: 1100px) {
+  .row[data-split] { aspect-ratio: calc(3 / 2 / var(--lead)); }
+}
+
+/* Phones: one project per line, edge to edge; full-width projects become squares so they still lead. */
+@media (max-width: 760px) {
+  .section { --menu: 74px; }
+  .heading { padding: 0 6%; }
+  .row, .row[data-split], .row:not([data-split]) { grid-template-columns: minmax(0, 1fr); aspect-ratio: auto; min-height: 0; max-height: none; }
+  .tile { height: auto; aspect-ratio: 3 / 2; }
+  .row:not([data-split]) .tile { aspect-ratio: 1; }
+  .text, .row:not([data-split]) .text { gap: 6px; padding: 16px 6%; }
+  .title { font-size: clamp(26px, 8vw, 52px); }
+  .row:not([data-split]) .title { font-size: clamp(38px, 12vw, 80px); }
+  .all { padding-top: 96px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image, .arrow, .allLink::after, .allArrow { transition: none; }
+  .tile:hover .image, .allLink:hover .allArrow { transform: none; }
+}

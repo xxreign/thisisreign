@@ -4,9 +4,11 @@
   background: #000000;
   color: #ffffff;
   min-height: 100svh;
+  overflow-x: clip;
 }
 
 .composition {
+  position: relative;
   min-height: 100svh;
   padding: 120px 5.8% 120px 4.4%;
   display: grid;
@@ -47,7 +49,26 @@
   object-fit: contain;
 }
 
+/* Down arrow under the hero; it sits in the existing bottom padding, so the hero layout is unchanged. */
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 3.6vh, 40px);
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  padding: 11px;
+  color: #fff;
+  animation: cue-in 900ms ease-out 1300ms both;
+}
+.cue svg { display: block; width: 26px; height: 26px; animation: cue-drift 2.4s ease-in-out 2.2s infinite; }
+.cue:focus-visible { outline: 1px solid #fff; }
+
+/* Same footer as the Work and Experience pages. */
+.footer { padding: 14vw 2% 4vw; text-align: right; font-size: clamp(10px, .8vw, 14px); color: #ccc; }
+
 @media (max-width: 760px) {
+  .cue { bottom: 10px; }
   .composition {
     grid-template-columns: 1fr;
     align-content: center;
@@ -82,6 +103,8 @@
   from { opacity: 0; transform: scale(0.94); filter: blur(12px); }
   to { opacity: 1; transform: none; filter: none; }
 }
+@keyframes cue-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cue-drift { 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) {
-  .portrait { animation: none; }
+  .portrait, .cue, .cue svg { animation: none; }
 }

@@ -1,5 +1,8 @@
 import FrostGlassImage from "./_components/FrostGlassImage";
+import ScrollCue from "./_components/ScrollCue";
+import SelectedWorks from "./_components/SelectedWorks";
 import { anton } from "./_lib/fonts";
+import { selectedWorks } from "./_lib/selectedWorks";
 import portrait from "../public/reign-portrait.jpg";
 import styles from "./homepage.module.css";
 
@@ -23,7 +26,10 @@ export default function Home() {
           sizes="(max-width: 760px) 64vw, 34vw"
           preload
         />
+        <ScrollCue className={styles.cue} target="selected-works" label="Scroll to Selected Works" />
       </div>
+      <SelectedWorks id="selected-works" rows={selectedWorks} />
+      <footer className={styles.footer}>© REIGN ZHOU 2026</footer>
     </main>
   );
 }
