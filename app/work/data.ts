@@ -6,7 +6,7 @@
 //   Keep `image` too if you like: it shows while the video loads.
 // Until a project has an image or video, a black placeholder box is shown in its place.
 //
-// Layout: a regular grid of equal 16:9 tiles (4 per row on desktop, 3 on tablets, 2 on phones),
+// Layout: a regular grid of equal 16:9 tiles (3 per row, 2 on phones),
 // in the order listed below. Each tile shows its number, title and label over the image on hover.
 
 export const categories = ["CREATIVE DIRECTION, BRANDING", "3D AND SPATIAL DESIGN", "GRAPHIC DESIGN", "MOTION DESIGN", "FILM", "OTHER"] as const;

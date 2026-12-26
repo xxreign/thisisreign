@@ -46,7 +46,7 @@ export default function WorkGrid() {
                 {project.video ? (
                   <video className={styles.image} src={project.video} poster={project.image} autoPlay muted loop playsInline preload="metadata" aria-label={project.title} />
                 ) : project.image ? (
-                  <Image src={project.image} alt={project.title} fill sizes="(max-width: 760px) 46vw, (max-width: 1100px) 30vw, 23vw" className={styles.image} style={project.objectPosition ? { objectPosition: project.objectPosition } : undefined} />
+                  <Image src={project.image} alt={project.title} fill sizes="(max-width: 760px) 46vw, 30vw" className={styles.image} style={project.objectPosition ? { objectPosition: project.objectPosition } : undefined} />
                 ) : (
                   <div className={styles.placeholder} aria-hidden="true" />
                 )}
@@ -56,7 +56,7 @@ export default function WorkGrid() {
           );
           // Filtering hides tiles (the grid reflows); the rest stay mounted so their reveal state is kept.
           return (
-            <li key={project.slug} className={styles.item} hidden={!active} data-reveal="" suppressHydrationWarning style={{ "--i": index % 4 } as CSSProperties}>
+            <li key={project.slug} className={styles.item} hidden={!active} data-reveal="" suppressHydrationWarning style={{ "--i": index % 3 } as CSSProperties}>
               {project.url?.startsWith("/") ? (
                 <Link className={styles.link} href={project.url} aria-label={label}>{tile}</Link>
               ) : project.url ? (
