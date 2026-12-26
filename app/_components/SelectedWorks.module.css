@@ -39,8 +39,8 @@
 .tile:focus-visible { outline: 1px solid #fff; outline-offset: -8px; }
 
 .image { object-fit: cover; transition: transform 1200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-/* Whole covers sit a little above the title; the fade below blends their bottom edge into the black. */
-.image[data-fit="whole"] { object-fit: contain; object-position: 50% 70%; }
+/* Whole covers sit clear above the title; the fade below blends their bottom edge into the black. */
+.image[data-fit="whole"] { object-fit: contain; object-position: 50% 38%; }
 
 /* Soft fade behind the text only; the rest of the artwork is untouched. */
 .tile::after {
@@ -51,7 +51,22 @@
   pointer-events: none;
 }
 .tile[data-shade="strong"]::after { inset: 35% 0 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.96), rgba(0, 0, 0, 0.8) 40%, transparent); }
-.tile:has([data-fit="whole"])::after { background: linear-gradient(to top, #000 38%, rgba(0, 0, 0, 0.45) 62%, transparent); }
+.tile:has([data-fit="whole"])::after { inset: 0; background: linear-gradient(to top, #000 var(--fade, 28%), transparent calc(var(--fade, 28%) + 14%)); }
+
+/* Silver covers: dark monochrome with a brushed-metal sheen, back to full color on hover. */
+.tile[data-tone="silver"] .image { filter: grayscale(1) contrast(1.2) brightness(0.72); transition: transform 1200ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 700ms ease; }
+.tile[data-tone="silver"]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(112deg, #4a4a4c 0%, #b9babd 16%, #58595c 31%, #f2f2f4 46%, #77787b 58%, #3c3c3f 72%, #c4c5c8 86%, #55565a 100%);
+  mix-blend-mode: multiply;
+  transition: opacity 700ms ease;
+  pointer-events: none;
+}
+.tile[data-tone="silver"]:focus-visible .image { filter: none; }
+.tile[data-tone="silver"]:focus-visible::before { opacity: 0; }
 
 .text {
   position: absolute;
@@ -96,6 +111,8 @@
 @media (hover: hover) and (pointer: fine) {
   .tile:hover .image { transform: scale(1.04); }
   .tile:hover .arrow { opacity: 1; transform: none; }
+  .tile[data-tone="silver"]:hover .image { filter: none; }
+  .tile[data-tone="silver"]:hover::before { opacity: 0; }
 }
 
 .all { margin: 0; padding: 12vw 6% 0; text-align: center; }
@@ -130,6 +147,7 @@
 /* Tablets: taller split rows, so the narrower tiles keep some presence. */
 @media (max-width: 1100px) {
   .row[data-split] { aspect-ratio: calc(3 / 2 / var(--lead)); }
+  .tile { --fade: 33%; }
 }
 
 /* Phones: one project per line, edge to edge; full-width projects become squares so they still lead. */
@@ -137,7 +155,8 @@
   .section { --menu: 74px; }
   .heading { padding: 0 6%; }
   .row, .row[data-split], .row:not([data-split]) { grid-template-columns: minmax(0, 1fr); aspect-ratio: auto; min-height: 0; max-height: none; }
-  .tile { height: auto; aspect-ratio: 3 / 2; }
+  .tile { --fade: 28%; height: auto; aspect-ratio: 3 / 2; }
+  .image[data-fit="whole"] { object-position: 50% 0; }
   .row:not([data-split]) .tile { aspect-ratio: 1; }
   .text, .row:not([data-split]) .text { gap: 6px; padding: 16px 6%; }
   .title { font-size: clamp(26px, 8vw, 52px); }
@@ -146,6 +165,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .image, .arrow, .allLink::after, .allArrow { transition: none; }
+  .image, .tile[data-tone="silver"] .image, .tile[data-tone="silver"]::before, .arrow, .allLink::after, .allArrow { transition: none; }
   .tile:hover .image, .allLink:hover .allArrow { transform: none; }
 }

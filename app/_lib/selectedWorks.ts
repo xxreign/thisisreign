@@ -8,13 +8,14 @@ import { projects, type Project } from "../work/data";
 // - `fit: "whole"` shows the entire cover, fading into black under the title, instead of cropping it to fill the tile.
 //   Use it for covers on a black background whose artwork runs close to the sides.
 // - `shade: "strong"` darkens the bottom of a bright or busy cover a little more so the title stays readable.
-export type SelectedWork = { slug: string; width?: number; fit?: "whole"; shade?: "strong" };
+// - `cover` swaps in another image for the homepage only, e.g. a sharper one for a full-width row.
+// - `tone: "silver"` shows the cover as dark silver monochrome; its real colors come in on hover.
+export type SelectedWork = { slug: string; width?: number; cover?: string; fit?: "whole"; shade?: "strong"; tone?: "silver" };
 
 export const selectedWorks: SelectedWork[][] = [
-  [{ slug: "produce-r" }],
-  [{ slug: "dusk-til-dawn", width: 40, fit: "whole" }, { slug: "glitch-technology-festival", width: 60, shade: "strong" }],
+  [{ slug: "produce-r", cover: "/work/produce-r/opening-still.jpg" }],
+  [{ slug: "dusk-til-dawn", width: 40, fit: "whole" }, { slug: "glitch-technology-festival", width: 60, shade: "strong", tone: "silver" }],
   [{ slug: "in-the-dark" }],
-  [{ slug: "soft-and-hard", width: 60 }, { slug: "but-i-am-so-blue", width: 40 }],
 ];
 
 export type LinkedProject = Project & { image: string; url: string };

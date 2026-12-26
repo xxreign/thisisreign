@@ -29,10 +29,10 @@ export default function SelectedWorks({ id, rows }: { id: string; rows: Selected
                 const project = findProject(work.slug);
                 return (
                   <article key={work.slug} className={styles.item} data-reveal="" suppressHydrationWarning style={{ "--i": index } as CSSProperties}>
-                    <Link className={styles.tile} href={project.url} data-cursor="view" data-shade={work.shade}>
+                    <Link className={styles.tile} href={project.url} data-cursor="view" data-shade={work.shade} data-tone={work.tone}>
                       <Image
                         className={styles.image}
-                        src={project.image}
+                        src={work.cover ?? project.image}
                         alt=""
                         fill
                         quality={split ? 75 : 90}
