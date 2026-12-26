@@ -18,7 +18,7 @@ export type ExperienceEntry = {
 
 // Transcribed from the supplied reference, including its original wording.
 export const education: ExperienceEntry[] = [
-  { title: "SCHOOL OF VISUAL ART", role: "MASTER OF FINE ARTS DESIGN", date: "2026-2028", location: "NEW YORK CITY, NY     USA" },
+  { title: "SCHOOL OF VISUAL ARTS", role: "MASTER OF FINE ARTS DESIGN", date: "2026-2028", location: "NEW YORK CITY, NY     USA" },
   { title: "RENSSELAER POLYTECHNIC INSTITUTE", role: "BACHELOR OF ARCHITECTURE", date: "2021-2026", location: "TROY, NY     USA" },
 ];
 
