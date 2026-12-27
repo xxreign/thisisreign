@@ -41,7 +41,7 @@ export default function WorkGrid() {
           );
           // Placeholders (no link) are focusable too, so keyboard users can read their text.
           const tile = (
-            <figure className={styles.tile} data-tone={project.tone} aria-label={project.url ? undefined : label} tabIndex={project.url ? undefined : 0}>
+            <figure className={styles.tile} aria-label={project.url ? undefined : label} tabIndex={project.url ? undefined : 0}>
               <div className={styles.media}>
                 {project.video ? (
                   <video className={styles.image} src={project.video} poster={project.image} autoPlay muted loop playsInline preload="metadata" aria-label={project.title} />
