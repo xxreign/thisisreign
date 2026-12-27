@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description: "But I Am So Blue: a short motion design piece.",
 };
 
+// film-klein.mp4 and poster-klein.jpg are film.mp4 and cover.jpg with the blue changed to Klein blue (#002FA7).
 const dir = "/work/but-i-am-so-blue";
 
 const meta = [
@@ -21,7 +22,7 @@ export default function ButIAmSoBluePage() {
       {/* The film is the first thing on the page: a content-width player under the nav. The h1 stays for screen readers and search. */}
       <header className={`${styles.videoHero} ${styles.content}`}>
         <h1 className={styles.visuallyHidden}>BUT I AM SO BLUE</h1>
-        <FilmPlayer src={`${dir}/film.mp4`} poster={`${dir}/cover.jpg`} label="But I Am So Blue, a motion design piece" />
+        <FilmPlayer src={`${dir}/film-klein.mp4`} poster={`${dir}/poster-klein.jpg`} label="But I Am So Blue, a motion design piece" />
       </header>
 
       <div id="overview" className={styles.content}>
