@@ -39,19 +39,16 @@
 .tile:focus-visible { outline: 1px solid #fff; outline-offset: -8px; }
 
 .image { object-fit: cover; transition: transform 1200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-/* Whole covers sit clear above the text; the fade below blends their bottom edge into the black. */
-.image[data-fit="whole"] { object-fit: contain; object-position: 50% 38%; }
+/* Whole covers sit in the middle; the fade below blends their bottom edge into the black. */
+.image[data-fit="whole"] { object-fit: contain; object-position: 50% 50%; }
 
-/* Soft fade behind the text only; the rest of the artwork is untouched. */
-.tile::after {
+.tile:has([data-fit="whole"])::after {
   content: "";
   position: absolute;
-  inset: 70% 0 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.66), rgba(0, 0, 0, 0.3) 45%, transparent);
+  inset: 0;
+  background: linear-gradient(to top, #000 var(--fade, 23%), transparent calc(var(--fade, 23%) + 13%));
   pointer-events: none;
 }
-.tile[data-shade="strong"]::after { inset: 62% 0 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.96), rgba(0, 0, 0, 0.8) 40%, transparent); }
-.tile:has([data-fit="whole"])::after { inset: 0; background: linear-gradient(to top, #000 var(--fade, 28%), transparent calc(var(--fade, 28%) + 14%)); }
 
 /* Silver covers: dark monochrome with a brushed-metal sheen, back to full color on hover. */
 .tile[data-tone="silver"] .image { filter: grayscale(1) contrast(1.2) brightness(0.72); transition: transform 1200ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 700ms ease; }
@@ -67,23 +64,6 @@
 }
 .tile[data-tone="silver"]:focus-visible .image { filter: none; }
 .tile[data-tone="silver"]:focus-visible::before { opacity: 0; }
-
-.text {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: clamp(16px, 1.7vw, 34px);
-}
-.row:not([data-split]) .text { padding: clamp(16px, 2.4vw, 48px) 5.8% clamp(16px, 2.4vw, 48px) 4.4%; }
-.discipline {
-  display: block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: clamp(10px, 0.8vw, 14px);
-  line-height: 1.45;
-  letter-spacing: 0.08em;
-}
 
 .arrow {
   position: absolute;
@@ -137,7 +117,7 @@
 /* Tablets: taller split rows, so the narrower tiles keep some presence. */
 @media (max-width: 1100px) {
   .row[data-split] { aspect-ratio: calc(3 / 2 / var(--lead)); }
-  .tile { --fade: 33%; }
+  .tile { --fade: 27%; }
 }
 
 /* Phones: one project per line, edge to edge; full-width projects become squares so they still lead. */
@@ -145,10 +125,8 @@
   .section { --menu: 74px; }
   .heading { padding: 0 6%; }
   .row, .row[data-split], .row:not([data-split]) { grid-template-columns: minmax(0, 1fr); aspect-ratio: auto; min-height: 0; max-height: none; }
-  .tile { --fade: 28%; height: auto; aspect-ratio: 3 / 2; }
-  .image[data-fit="whole"] { object-position: 50% 0; }
+  .tile { --fade: 16%; height: auto; aspect-ratio: 3 / 2; }
   .row:not([data-split]) .tile { aspect-ratio: 1; }
-  .text, .row:not([data-split]) .text { padding: 16px 6%; }
   .all { padding-top: 96px; }
 }
 

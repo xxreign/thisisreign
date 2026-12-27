@@ -29,7 +29,7 @@ export default function SelectedWorks({ id, rows }: { id: string; rows: Selected
                 const project = findProject(work.slug);
                 return (
                   <article key={work.slug} className={styles.item} data-reveal="" suppressHydrationWarning style={{ "--i": index } as CSSProperties}>
-                    <Link className={styles.tile} href={project.url} data-cursor="view" data-shade={work.shade} data-tone={work.tone}>
+                    <Link className={styles.tile} href={project.url} data-cursor="view" data-tone={work.tone}>
                       <Image
                         className={styles.image}
                         src={work.cover ?? project.image}
@@ -40,11 +40,8 @@ export default function SelectedWorks({ id, rows }: { id: string; rows: Selected
                         data-fit={work.fit}
                         style={project.objectPosition && !work.fit ? { objectPosition: project.objectPosition } : undefined}
                       />
-                      <span className={styles.text}>
-                        {/* Not shown on the image, but kept for screen readers and search engines. */}
-                        <h3 className="sr-only">{project.title}</h3>
-                        <span className={styles.discipline}>{project.label ?? project.category}</span>
-                      </span>
+                      {/* The covers carry no visible text; the title stays for screen readers and search engines. */}
+                      <h3 className="sr-only">{project.title}</h3>
                       <Arrow className={styles.arrow} />
                     </Link>
                   </article>
