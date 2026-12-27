@@ -82,24 +82,13 @@
 .image { object-fit: cover; transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 video.image { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-/* Silver previews: muted color under a brushed-metal sheen, back to the original on hover or focus. */
-.tile[data-tone="silver"] .image { filter: grayscale(0.88) brightness(var(--lift, 0.88)) contrast(1.12); transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 600ms ease; }
-.tile[data-tone="silver"] .media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(112deg, #7c7d80 0%, #d0d1d4 16%, #86878a 31%, #f6f6f8 46%, #9c9da1 58%, #6c6d70 72%, #d8d9dc 86%, #808184 100%);
-  mix-blend-mode: multiply;
-  transition: opacity 600ms ease;
-  pointer-events: none;
-}
-.link:focus-visible .tile[data-tone="silver"] .image { filter: none; }
-.link:focus-visible .tile[data-tone="silver"] .media::after { opacity: 0; }
+/* Muted previews: softer color, back to the original on hover or focus. */
+.tile[data-tone="muted"] .image { filter: saturate(0.5); transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 600ms ease; }
+.link:focus-visible .tile[data-tone="muted"] .image { filter: none; }
 
 /* Number, title and label over the image: hidden until hover or keyboard focus. */
 .overlay {
   position: absolute;
-  z-index: 1;
   inset: 0;
   display: flex;
   flex-direction: column;
@@ -125,8 +114,7 @@ video.image { position: absolute; inset: 0; width: 100%; height: 100%; display: 
 .link:focus-visible .overlay { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   .tile:hover .image { transform: scale(1.03); }
-  .tile[data-tone="silver"]:hover .image { filter: none; }
-  .tile[data-tone="silver"]:hover .media::after { opacity: 0; }
+  .tile[data-tone="muted"]:hover .image { filter: none; }
 }
 /* Touch screens have no hover: keep the text visible at the bottom of every tile. */
 @media (hover: none) {
@@ -149,6 +137,6 @@ video.image { position: absolute; inset: 0; width: 100%; height: 100%; display: 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .item, .overlay, .image, .tile[data-tone="silver"] .image, .tile[data-tone="silver"] .media::after, .filters button, .filters button::after { animation: none; transition: none; }
+  .item, .overlay, .image, .tile[data-tone="muted"] .image, .filters button, .filters button::after { animation: none; transition: none; }
   .tile:hover .image { transform: none; }
 }
