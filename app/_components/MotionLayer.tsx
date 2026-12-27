@@ -65,7 +65,7 @@ export default function MotionLayer() {
     };
   }, [pathname]);
 
-  // Custom cursor: a small white ball trailing soft, widening smoke along the path it took.
+  // Custom cursor: a small silver ball with a short comet tail of brushed, dissolving light behind it.
   // Holding the mouse button brings out a few blurred crescents around it; they fade on release.
   useEffect(() => {
     const canvas = cursor.current;
@@ -73,59 +73,112 @@ export default function MotionLayer() {
     if (!canvas || !ctx) return;
     const media = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     const root = document.documentElement;
-    const RADIUS = 6; // the ball, in px
-    const LIFE = 520; // how long the smoke lasts, in ms
-    const STEP = 2; // px between puffs of smoke
-    const LIMIT = 260; // most puffs at once, which caps the trail at about 520px
+    const RADIUS = 6.5; // the ball, in px
+    const LIFE = 460; // how long the tail lingers once the ball rests, in ms
+    const REACH = 96; // how far the tail stretches behind the ball, in px
+    const STEP = 1.5; // px between the soft layers the tail is built from
+    const LIMIT = Math.ceil(REACH / STEP);
     type Point = { x: number; y: number };
+    type Layer = Point & { angle: number; born: number; phase: number };
     const head = { x: 0, y: 0 };
     let corner: Point = { x: 0, y: 0 }; // previous pointer position
-    let joint: Point = { x: 0, y: 0 }; // where the stored smoke ends
-    let puffs: (Point & { born: number })[] = [];
-    let crescents: (Point & { angle: number; length: number; bend: number; spin: number; glow: number })[] = [];
+    let joint: Point = { x: 0, y: 0 }; // where the stored tail ends
+    let layers: Layer[] = [];
+    let travelled = 0; // steps taken so far, which sets where the tail sways
+    let crescents: (Point & { angle: number; length: number; bend: number; spin: number; glow: number; tone: string })[] = [];
     const state = { size: 1, targetSize: 1, alpha: 0, targetAlpha: 1, bloom: 0, over: false, pressed: false };
     let clock = 0;
+    let moved = 0; // when the pointer last moved
     let frame = 0;
     let last = 0;
 
-    // One soft white puff, drawn once and stamped many times.
-    const puff = document.createElement("canvas");
-    puff.width = puff.height = 64;
-    const brush = puff.getContext("2d");
-    if (brush) {
-      const soft = brush.createRadialGradient(32, 32, 0, 32, 32, 32);
-      soft.addColorStop(0, "rgba(255,255,255,1)");
-      soft.addColorStop(0.35, "rgba(255,255,255,0.75)");
-      soft.addColorStop(0.7, "rgba(255,255,255,0.2)");
-      soft.addColorStop(1, "rgba(255,255,255,0)");
-      brush.fillStyle = soft;
-      brush.fillRect(0, 0, 64, 64);
-    }
+    const sprite = (size: number, paint: (brush: CanvasRenderingContext2D) => void) => {
+      const image = document.createElement("canvas");
+      image.width = image.height = size;
+      const brush = image.getContext("2d");
+      if (brush) paint(brush);
+      return image;
+    };
+    const fill = (brush: CanvasRenderingContext2D, gradient: CanvasGradient, stops: [number, string][]) => {
+      stops.forEach(([at, color]) => gradient.addColorStop(at, color));
+      brush.fillStyle = gradient;
+      brush.fillRect(0, 0, brush.canvas.width, brush.canvas.height);
+    };
 
-    // Evenly spaced points on the curve from one point to another, pulled towards a control point.
-    const curve = (from: Point, control: Point, to: Point) => {
+    // One layer of the tail: silver shaded across its width (bright on one side, dark on the other), soft all round.
+    const sheen = sprite(64, (brush) => {
+      fill(brush, brush.createLinearGradient(0, 8, 0, 56), [
+        [0, "#d2d3d6"], [0.24, "#ffffff"], [0.5, "#ececee"], [0.7, "#96979c"], [0.86, "#5d5e63"], [1, "#77787d"],
+      ]);
+      brush.globalCompositeOperation = "destination-in";
+      fill(brush, brush.createRadialGradient(32, 32, 0, 32, 32, 32), [
+        [0, "rgba(0,0,0,1)"], [0.5, "rgba(0,0,0,0.85)"], [0.76, "rgba(0,0,0,0.3)"], [1, "rgba(0,0,0,0)"],
+      ]);
+    });
+
+    // The ball: polished silver lit from the upper left, with light caught again along the lower edge.
+    const ball = sprite(128, (brush) => {
+      brush.beginPath();
+      brush.arc(64, 64, 63, 0, Math.PI * 2);
+      brush.clip();
+      fill(brush, brush.createLinearGradient(34, 6, 94, 122), [
+        [0, "#f4f4f6"], [0.3, "#e3e4e7"], [0.5, "#a6a7ac"], [0.64, "#5f6065"], [0.8, "#a9aaaf"], [1, "#f0f0f2"],
+      ]);
+      fill(brush, brush.createRadialGradient(44, 38, 0, 44, 38, 40), [
+        [0, "rgba(255,255,255,1)"], [0.35, "rgba(255,255,255,0.85)"], [1, "rgba(255,255,255,0)"],
+      ]);
+    });
+
+    // Evenly spaced layers on the curve from one point to another, pulled towards a control point.
+    const curve = (from: Point, control: Point, to: Point): Layer[] => {
       const length = Math.hypot(control.x - from.x, control.y - from.y) + Math.hypot(to.x - control.x, to.y - control.y);
-      const count = Math.min(LIMIT, Math.floor(length / STEP));
+      const count = Math.floor(length / STEP);
       return Array.from({ length: count }, (_, index) => {
         const t = (index + 1) / count;
         const a = (1 - t) * (1 - t);
         const b = 2 * t * (1 - t);
-        return { x: a * from.x + b * control.x + t * t * to.x, y: a * from.y + b * control.y + t * t * to.y };
+        const dx = (1 - t) * (control.x - from.x) + t * (to.x - control.x);
+        const dy = (1 - t) * (control.y - from.y) + t * (to.y - control.y);
+        return {
+          x: a * from.x + b * control.x + t * t * to.x,
+          y: a * from.y + b * control.y + t * t * to.y,
+          angle: Math.atan2(dy, dx),
+          born: clock,
+          phase: (travelled + index + 1) * STEP,
+        };
       });
     };
     const draw = () => {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       const radius = RADIUS * state.size;
 
-      // Smoke: as wide as the ball at first, then spreading and thinning out.
-      const stamp = (point: Point, age: number) => {
-        const left = 1 - age;
-        const spread = radius * (1.55 + age * 1.6);
-        ctx.globalAlpha = state.alpha * 0.3 * left * left;
-        ctx.drawImage(puff, point.x - spread, point.y - spread, spread * 2, spread * 2);
-      };
-      puffs.forEach((point) => stamp(point, Math.min(1, (clock - point.born) / LIFE)));
-      if (puffs.length) curve(joint, corner, head).forEach((point) => stamp(point, 0));
+      // A soft dark edge underneath keeps the ball visible on light artwork; on black it disappears.
+      ctx.globalAlpha = state.alpha;
+      ctx.fillStyle = "#55565a";
+      ctx.shadowColor = "rgba(0,0,0,0.75)";
+      ctx.shadowBlur = 7;
+      ctx.beginPath();
+      ctx.arc(head.x, head.y, radius - 0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.shadowBlur = 0;
+
+      // The tail: as wide and nearly as solid as the ball where they meet, then widening, swaying and dissolving.
+      const tail = [...layers, ...curve(joint, corner, head).map((layer) => ({ ...layer, born: moved }))].slice(-LIMIT);
+      tail.forEach((layer, index) => {
+        const age = Math.min(1, (clock - layer.born) / LIFE);
+        const away = (tail.length - 1 - index) / LIMIT;
+        const left = (1 - away) * (1 - age);
+        const loose = 1 - left;
+        const spread = radius * (1.4 + loose * 1.25);
+        const sway = Math.sin(layer.phase / 34) * 5 * loose * loose;
+        ctx.save();
+        ctx.globalAlpha = state.alpha * 0.5 * left ** 2.8;
+        ctx.translate(layer.x, layer.y);
+        ctx.rotate(layer.angle);
+        ctx.drawImage(sheen, -spread, sway - spread, spread * 2, spread * 2);
+        ctx.restore();
+      });
 
       // Crescents while the button is held.
       if (state.bloom > 0.01) {
@@ -133,11 +186,11 @@ export default function MotionLayer() {
         // Only the shadow is visible (the shape itself is drawn off screen), which gives a true soft blur in every browser.
         const away = 10000;
         const ratio = canvas.width / window.innerWidth;
-        ctx.shadowColor = "#fff";
         ctx.shadowBlur = 5 * ratio;
         ctx.shadowOffsetX = away * ratio;
-        crescents.forEach(({ x, y, angle, length, bend, spin, glow }) => {
+        crescents.forEach(({ x, y, angle, length, bend, spin, glow, tone }) => {
           ctx.save();
+          ctx.shadowColor = tone;
           ctx.globalAlpha = state.alpha * state.bloom * glow;
           ctx.translate(x - away, y);
           ctx.rotate(angle + spin * state.bloom);
@@ -149,19 +202,12 @@ export default function MotionLayer() {
           ctx.fill();
           ctx.restore();
         });
-        ctx.shadowOffsetX = 0;
+        ctx.shadowColor = "transparent";
+        ctx.shadowBlur = ctx.shadowOffsetX = 0;
       }
 
-      // The ball. A soft dark edge underneath keeps it visible on light artwork; on black it disappears.
       ctx.globalAlpha = state.alpha;
-      ctx.fillStyle = "#fff";
-      ctx.shadowColor = "rgba(0,0,0,0.75)";
-      ctx.shadowBlur = 7;
-      ctx.beginPath();
-      ctx.arc(head.x, head.y, radius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowColor = "transparent";
-      ctx.shadowBlur = 0;
+      ctx.drawImage(ball, head.x - radius, head.y - radius, radius * 2, radius * 2);
     };
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -179,11 +225,11 @@ export default function MotionLayer() {
       state.size += (state.targetSize - state.size) * ease;
       state.alpha += (state.targetAlpha - state.alpha) * ease;
       state.bloom += (bloom - state.bloom) * (1 - Math.exp(-delta / 130));
-      puffs = puffs.filter((point) => clock - point.born < LIFE);
-      // Once the pointer rests, the last stretch of smoke joins the ball.
-      if (!puffs.length) joint = corner = { ...head };
+      layers = layers.filter((layer) => clock - layer.born < LIFE);
+      // Once the tail has faded, the next one starts from the ball.
+      if (!layers.length && clock - moved >= LIFE) joint = corner = { ...head };
       draw();
-      const settled = !puffs.length && [state.targetSize - state.size, state.targetAlpha - state.alpha, bloom - state.bloom].every((gap) => Math.abs(gap) < 0.005);
+      const settled = !layers.length && clock - moved >= LIFE && [state.targetSize - state.size, state.targetAlpha - state.alpha, bloom - state.bloom].every((gap) => Math.abs(gap) < 0.005);
       frame = settled ? 0 : requestAnimationFrame(tick);
       if (settled) last = 0;
     };
@@ -198,12 +244,16 @@ export default function MotionLayer() {
         root.classList.add("has-cursor");
         corner = joint = point;
       }
-      // Store the smoke up to halfway between the last two positions, which keeps fast curves round.
+      // Store the tail up to halfway between the last two positions, which keeps fast curves round.
       const middle = { x: (corner.x + point.x) / 2, y: (corner.y + point.y) / 2 };
-      puffs.push(...curve(joint, corner, middle).map((puffed) => ({ ...puffed, born: clock })));
-      if (puffs.length > LIMIT) puffs = puffs.slice(-LIMIT);
-      joint = middle;
+      const added = curve(joint, corner, middle);
+      if (added.length) {
+        layers = [...layers, ...added].slice(-LIMIT);
+        travelled += added.length;
+        joint = middle;
+      }
       corner = point;
+      moved = clock;
       head.x = point.x;
       head.y = point.y;
       state.over = event.target instanceof Element && event.target.closest("a, button, [data-cursor]") !== null;
@@ -225,7 +275,8 @@ export default function MotionLayer() {
           length: 18 + Math.random() * 22,
           bend: 12 + Math.random() * 12,
           spin: (Math.random() - 0.5) * 1.2,
-          glow: 0.4 + Math.random() * 0.4,
+          glow: 0.45 + Math.random() * 0.4,
+          tone: ["#ffffff", "#c4c5c8", "#8f9095"][index % 3],
         };
       });
       wake();
