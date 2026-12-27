@@ -47,5 +47,4 @@ export const projects: Project[] = [
   { slug: "alphabet-collection", title: "ALPHABET COLLECTION", category: "GRAPHIC DESIGN", label: "GRAPHIC DESIGN, EXPERIMENTAL", year: "2026", image: "/work/alphabet-collection/preview.jpg", tone: "silver", lift: 1.3, url: "/work/alphabet-collection" },
   { slug: "but-i-am-so-blue", title: "BUT I AM SO BLUE", category: "MOTION DESIGN", label: "MOTION DESIGN", year: "2025", image: "/work/but-i-am-so-blue/cover.jpg", tone: "silver", lift: 1.9, url: "/work/but-i-am-so-blue" },
   { slug: "pixel-tower", title: "PIXEL TOWER", category: "3D AND SPATIAL DESIGN", label: "ARCHITECTURE DESIGN", year: "2024", image: "/work/pixel-tower/view-render.jpg", tone: "silver", lift: 1.25, objectPosition: "50% 70%", url: "/work/pixel-tower" },
-  { slug: "psa-suicide-prevention", title: "PSA SUICIDE PREVENTION", category: "MOTION DESIGN", label: "MOTION DESIGN", year: "2025", image: "/work/psa-suicide-prevention/cover.jpg", tone: "silver", lift: 1.6, url: "/work/psa-suicide-prevention" },
 ];
