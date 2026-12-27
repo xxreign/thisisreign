@@ -73,7 +73,7 @@
   width: clamp(24px, 2.4vw, 48px);
   opacity: 0;
   transform: translate(-10px, 10px);
-  /* Inverts what is behind it, like the site's cursor, so it shows on light and dark covers. */
+  /* Inverts what is behind it, so it shows on light and dark covers. */
   mix-blend-mode: difference;
   transition: opacity 300ms ease, transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
