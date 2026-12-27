@@ -39,18 +39,18 @@
 .tile:focus-visible { outline: 1px solid #fff; outline-offset: -8px; }
 
 .image { object-fit: cover; transition: transform 1200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-/* Whole covers sit clear above the title; the fade below blends their bottom edge into the black. */
+/* Whole covers sit clear above the text; the fade below blends their bottom edge into the black. */
 .image[data-fit="whole"] { object-fit: contain; object-position: 50% 38%; }
 
 /* Soft fade behind the text only; the rest of the artwork is untouched. */
 .tile::after {
   content: "";
   position: absolute;
-  inset: 50% 0 0;
+  inset: 70% 0 0;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.66), rgba(0, 0, 0, 0.3) 45%, transparent);
   pointer-events: none;
 }
-.tile[data-shade="strong"]::after { inset: 35% 0 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.96), rgba(0, 0, 0, 0.8) 40%, transparent); }
+.tile[data-shade="strong"]::after { inset: 62% 0 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.96), rgba(0, 0, 0, 0.8) 40%, transparent); }
 .tile:has([data-fit="whole"])::after { inset: 0; background: linear-gradient(to top, #000 var(--fade, 28%), transparent calc(var(--fade, 28%) + 14%)); }
 
 /* Silver covers: dark monochrome with a brushed-metal sheen, back to full color on hover. */
@@ -74,21 +74,11 @@
   left: 0;
   right: 0;
   bottom: 0;
-  display: grid;
-  gap: clamp(8px, 0.8vw, 14px);
   padding: clamp(16px, 1.7vw, 34px);
 }
 .row:not([data-split]) .text { padding: clamp(16px, 2.4vw, 48px) 5.8% clamp(16px, 2.4vw, 48px) 4.4%; }
-.title {
-  margin: 0;
-  font-size: clamp(26px, 3.3vw, 72px);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.005em;
-  text-wrap: balance;
-}
-.row:not([data-split]) .title { font-size: clamp(44px, 6.6vw, 148px); line-height: 1; }
 .discipline {
+  display: block;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: clamp(10px, 0.8vw, 14px);
   line-height: 1.45;
@@ -158,9 +148,7 @@
   .tile { --fade: 28%; height: auto; aspect-ratio: 3 / 2; }
   .image[data-fit="whole"] { object-position: 50% 0; }
   .row:not([data-split]) .tile { aspect-ratio: 1; }
-  .text, .row:not([data-split]) .text { gap: 6px; padding: 16px 6%; }
-  .title { font-size: clamp(26px, 8vw, 52px); }
-  .row:not([data-split]) .title { font-size: clamp(38px, 12vw, 80px); }
+  .text, .row:not([data-split]) .text { padding: 16px 6%; }
   .all { padding-top: 96px; }
 }
 

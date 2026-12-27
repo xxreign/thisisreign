@@ -41,7 +41,8 @@ export default function SelectedWorks({ id, rows }: { id: string; rows: Selected
                         style={project.objectPosition && !work.fit ? { objectPosition: project.objectPosition } : undefined}
                       />
                       <span className={styles.text}>
-                        <h3 className={`${styles.title} ${anton.className}`}>{project.title}</h3>
+                        {/* Not shown on the image, but kept for screen readers and search engines. */}
+                        <h3 className="sr-only">{project.title}</h3>
                         <span className={styles.discipline}>{project.label ?? project.category}</span>
                       </span>
                       <Arrow className={styles.arrow} />

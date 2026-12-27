@@ -5,9 +5,9 @@ import { projects, type Project } from "../work/data";
 // - To add, remove or reorder projects, edit the rows below. `slug` must match a project in app/work/data.ts,
 //   which supplies the title, discipline, cover image and link (so nothing is repeated here).
 // - `width` is the share of the row on desktop, e.g. 40 and 60. Leave it out for a full-width project.
-// - `fit: "whole"` shows the entire cover, fading into black under the title, instead of cropping it to fill the tile.
+// - `fit: "whole"` shows the entire cover, fading into black at the bottom, instead of cropping it to fill the tile.
 //   Use it for covers on a black background whose artwork runs close to the sides.
-// - `shade: "strong"` darkens the bottom of a bright or busy cover a little more so the title stays readable.
+// - `shade: "strong"` darkens the bottom of a bright or busy cover a little more so the text stays readable.
 // - `cover` swaps in another image for the homepage only, e.g. a sharper one for a full-width row.
 // - `tone: "silver"` shows the cover as dark silver monochrome; its real colors come in on hover.
 export type SelectedWork = { slug: string; width?: number; cover?: string; fit?: "whole"; shade?: "strong"; tone?: "silver" };
