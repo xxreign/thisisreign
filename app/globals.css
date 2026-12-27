@@ -41,9 +41,6 @@ html.motion-ready [data-reveal] {
   transition-delay: calc(var(--i, 0) * 70ms);
 }
 
-/* Custom cursor replaces the system arrow on mouse devices. */
-html.has-cursor, html.has-cursor * { cursor: none !important; }
-
 @media (prefers-reduced-motion: reduce) {
   .hero-word, .page-enter { animation: none; }
   .drift { translate: none; transition: none; }

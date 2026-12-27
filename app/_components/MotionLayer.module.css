@@ -11,18 +11,6 @@
   pointer-events: none;
 }
 
-/* Full-window canvas the cursor is drawn on. */
-.cursor {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  display: none;
-}
-:global(html.has-cursor) .cursor { display: block; }
-
 @media (prefers-reduced-motion: reduce) {
   .progress { display: none; }
 }
