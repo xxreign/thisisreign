@@ -11,7 +11,7 @@
   pointer-events: none;
 }
 
-/* Full-window canvas the meteor cursor is drawn on. */
+/* Full-window canvas the cursor is drawn on. */
 .cursor {
   position: fixed;
   inset: 0;
