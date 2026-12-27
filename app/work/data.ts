@@ -25,6 +25,8 @@ export type Project = {
   /** Optional crop position for the tile preview (CSS object-position), e.g. "50% 80%" to show more of the bottom. */
   objectPosition?: string;
   video?: string;
+  /** "silver" mutes the preview to a metallic, low-saturation look until hover. */
+  tone?: "silver";
   url?: string;
 };
 
@@ -36,7 +38,7 @@ export const projects: Project[] = [
   { slug: "in-the-dark", title: "IN THE DARK", category: "CREATIVE DIRECTION, BRANDING", alsoIn: ["3D AND SPATIAL DESIGN"], label: "CREATIVE DIRECTION, 3D SPATIAL DESIGN, LIGHTING DESIGN", year: "2024", image: "/work/in-the-dark/p1.jpg", url: "/work/in-the-dark" },
   { slug: "produce-r", title: "PRODUCE.R", category: "CREATIVE DIRECTION, BRANDING", label: "CREATIVE DIRECTION, BRANDING, CAMPAIGN, PRODUCT DESIGN", year: "2024–NOW", image: "/work/produce-r/preview.jpg", url: "/work/produce-r" },
   { slug: "soft-and-hard", title: "SOFT AND HARD", category: "GRAPHIC DESIGN", label: "TYPEFACE DESIGN", year: "2026", image: "/work/soft-and-hard/posters.jpg", url: "/work/soft-and-hard" },
-  { slug: "glitch-technology-festival", title: "GLITCH TECHNOLOGY FESTIVAL", category: "CREATIVE DIRECTION, BRANDING", label: "VISUAL DIRECTION, BRANDING, PRODUCT DESIGN", year: "2026", image: "/work/glitch/p03-preview.jpg", url: "/work/glitch-technology-festival" },
+  { slug: "glitch-technology-festival", title: "GLITCH TECHNOLOGY FESTIVAL", category: "CREATIVE DIRECTION, BRANDING", label: "VISUAL DIRECTION, BRANDING, PRODUCT DESIGN", year: "2026", image: "/work/glitch/p03-preview.jpg", tone: "silver", url: "/work/glitch-technology-festival" },
   { slug: "partial-wholes", title: "PARTIAL WHOLES", category: "3D AND SPATIAL DESIGN", label: "ARCHITECTURE DESIGN", year: "2026", image: "/work/partial-wholes/p01.jpg", objectPosition: "50% 80%", url: "/work/partial-wholes" },
   { slug: "apartment-design", title: "APARTMENT DESIGN", category: "3D AND SPATIAL DESIGN", label: "ARCHITECTURE DESIGN", year: "2023", image: "/work/apartment-design/street-view-1.jpg", url: "/work/apartment-design" },
   { slug: "catskill-museum", title: "CATSKILL MUSEUM", category: "3D AND SPATIAL DESIGN", label: "ARCHITECTURE DESIGN", year: "2022", image: "/work/catskill-museum/interior-1.jpg", url: "/work/catskill-museum" },
